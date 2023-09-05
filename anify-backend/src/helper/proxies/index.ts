@@ -6,7 +6,7 @@ import ChunkedExecutor from "../executor";
 import cluster from "node:cluster";
 import { isString } from "..";
 import { ANIME_PROVIDERS, MANGA_PROVIDERS, META_PROVIDERS } from "../../mapping";
-import { env } from "process";
+import { env } from "../../env";
 
 // List of CORS proxies
 export const CORS_PROXIES: string[] = [];
