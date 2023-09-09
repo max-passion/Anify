@@ -10,7 +10,14 @@ export const handler = async (req: Request): Promise<Response> => {
 
         const validTypes = ["anime", "manga", "novel"];
 
-        const type = paths[1] ?? url.searchParams.get("type") ?? null;
+        const body =
+            req.method === "POST"
+                ? await req.json().catch(() => {
+                      return null;
+                  })
+                : null;
+
+        const type = body?.type ?? paths[1] ?? url.searchParams.get("type") ?? null;
         if (!type) {
             return new Response(JSON.stringify({ error: "No type provided." }), {
                 status: 400,
@@ -23,7 +30,7 @@ export const handler = async (req: Request): Promise<Response> => {
             });
         }
 
-        const query = decodeURIComponent(paths[2] ?? url.searchParams.get("query") ?? "");
+        const query = decodeURIComponent(body?.query ?? paths[2] ?? url.searchParams.get("query") ?? "");
         if (!query || query.length === 0) {
             return new Response(JSON.stringify({ error: "No query provided." }), {
                 status: 400,
@@ -57,7 +64,6 @@ export const handler = async (req: Request): Promise<Response> => {
 };
 
 const route = {
-    method: "GET",
     path: "/search",
     handler,
 };
