@@ -172,7 +172,7 @@ The core aspect of the backend server is the mapping. If you are curious on how 
 // Base Provider Information:
 MANGADEX: ["Solo Leveling", "Only I Level up", "俺だけレベルアップな件", "Ore Dake Level Up na Ken"]
 
-// Manga Provider Results
+// Manga Provider Results 1
 MANGASEE123: ["One Piece", "Only I Level up", "Mushoku Tensei", "Uchida-san wa Zettai ni Gyaru Janai!"]
 COMICK: ["Shiryoku Kensa", "I’m the Max-Level Newbie", "Ore Dake Level Up na Ken"]
 ```
